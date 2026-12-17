@@ -80,9 +80,13 @@ function vm() {
 window.addEventListener("resize", vm);
 vm();
 function Cl() {
+  skIskraUnbind();
   Ci.clear();
   if (zn.viewModels[O.index]) {
-    Ci.add(Lp(zn.viewModels[O.index]));
+    const view=Lp(zn.viewModels[O.index]);
+    if(O.index===0)view.scale.setScalar(Vt[0].viewScale||1);
+    Ci.add(view);
+    if(O.index===0)skIskraBind(view);
     return;
   }
   Ci.add(zn.guns[O.index]?.clone(!0) ?? fm(O.index));
@@ -156,6 +160,7 @@ function Pi(i) {
 }
 function yM() {
   skIskraReloadStage = 0;
+  skIskraReset();
   skResetHorde();
   skVoiceAt = 0;
   skResetSupport();

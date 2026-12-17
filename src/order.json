@@ -25,6 +25,7 @@
   "effects/projectiles.js",
   "enemies/navigation.js",
   "enemies/movement.js",
+  "combat/iskra-animation.js",
   "player/session.js",
   "content/upgrades.js",
   "combat/weapons.js",

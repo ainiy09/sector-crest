@@ -90,13 +90,6 @@
   "drum:openhat": "assets/audio/enemies/drum/openhat.wav",
   "drum:crash": "assets/audio/enemies/drum/crash.wav",
   "drum:tom": "assets/audio/enemies/drum/tom.wav",
-  "iskra:shot1": "assets/audio/weapons/iskra/shot1.wav",
-  "iskra:shot2": "assets/audio/weapons/iskra/shot2.wav",
-  "iskra:draw": "assets/audio/weapons/iskra/draw.wav",
-  "iskra:clipout": "assets/audio/weapons/iskra/clipout.wav",
-  "iskra:clipin": "assets/audio/weapons/iskra/clipin.wav",
-  "iskra:slideback": "assets/audio/weapons/iskra/slideback.wav",
-  "iskra:sliderelease": "assets/audio/weapons/iskra/sliderelease.wav",
   "bomber:import:attack_hit_0": "assets/audio/enemies/bomber/import-attack_hit_0.wav",
   "bomber:import:attack_hit_1": "assets/audio/enemies/bomber/import-attack_hit_1.wav",
   "bomber:import:attack_hit_2": "assets/audio/enemies/bomber/import-attack_hit_2.wav",
@@ -118,5 +111,10 @@
   "bomber:import:izlome_hit_2": "assets/audio/enemies/bomber/import-izlome_hit_2.wav",
   "bomber:import:izlome_hit_3": "assets/audio/enemies/bomber/import-izlome_hit_3.wav",
   "bomber:import:izlome_idle_3": "assets/audio/enemies/bomber/import-izlome_idle_3.wav",
-  "bomber:import:izlome_rising_1": "assets/audio/enemies/bomber/import-izlome_rising_1.wav"
+  "bomber:import:izlome_rising_1": "assets/audio/enemies/bomber/import-izlome_rising_1.wav",
+  "iskra:shot": "assets/audio/weapons/iskra/v611-shot.wav",
+  "iskra:boltback": "assets/audio/weapons/iskra/v611-bolt-back.wav",
+  "iskra:boltrelease": "assets/audio/weapons/iskra/v611-bolt-release.wav",
+  "iskra:magout": "assets/audio/weapons/iskra/v611-mag-out.wav",
+  "iskra:magin": "assets/audio/weapons/iskra/v611-mag-in.wav"
 }

@@ -15,6 +15,7 @@ var Uv = hn(qr, 0, 1.27, 0, .17, .19, Qi, "y", 12),
     simpleEnemies: {},
     guns: [],
     viewModels: [],
+    weaponClips: {},
     pickups: {}
   };
 async function Jp(i) {
@@ -60,6 +61,7 @@ function Bv(i, e) {
     r = s.getCenter(new L()),
     o = s.getSize(new L()),
     a = e === 2 || e === 3 || e === 4;
+  if (e===0) { n.getObjectByName("IskraHands")?.removeFromParent(); n.getObjectByName("IskraSpareMagazine")?.removeFromParent(); s.setFromObject(n); s.getCenter(r); s.getSize(o); }
   n.position.copy(r).multiplyScalar(-1);
   let c = new $e();
   return c.add(n), c.rotation.y = o.x > o.z ? -Math.PI / 2 : a ? Math.PI : 0, c.scale.setScalar((.47 + .045 * e) / Math.max(o.x, o.y, o.z)), t.add(c), t;
@@ -129,6 +131,7 @@ Promise.allSettled([...skPickupLoads, ...Object.entries(skRigActorKeys).map(([id
   };
 })], ...Vt.flatMap((i, e) => i.model ? [Jp(i.model).then(t => {
   if (i.viewScene != null) zn.viewModels[e] = t.scenes[i.viewScene];
+  zn.weaponClips[e]=t.animations;
   const pickup = i.pickupScene == null ? t.scene : t.scenes[i.pickupScene];
   if (!pickup || (i.viewScene != null && !zn.viewModels[e])) throw new Error(`Некорректный индекс сцены в ${i.model}`);
   zn.guns[e] = Bv(pickup, e);

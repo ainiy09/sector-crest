@@ -5,12 +5,7 @@ function skIskraSound(key, amp = .58, limit = null) {
   if (wn || !sn || sn.state !== "running") return false;
   return !!skPlayClip(sn, "iskra:" + key, sn.currentTime + .003, amp, 1, 0, sn.destination, limit);
 }
-function skIskraDraw() {
-  if (wn || !sn) return;
-  if (sn.state === "running") skIskraSound("draw", .48, .60);else sn.resume().then(() => {
-    if (ht === "play" && O.index === 0) skIskraSound("draw", .48, .60);
-  }).catch(() => {});
-}
+function skIskraDraw() { skIskraStartDraw(); }
 function Ml() {
   let i = Vt[O.index];
   if (ht !== "play" || un || O.rounds >= skCap() || !O.reserve) return;
@@ -18,7 +13,7 @@ function Ml() {
   if (O.index === 0) {
     skIskraReload = un;
     skIskraReloadStage = 1;
-    if (!skIskraSound("clipout")) ri(300, .09, .055, "triangle", 150);
+    skIskraStartReload(O.rounds===0);
   } else ri(300, .09, .055, "triangle", 150);
 }
 function ff() {
@@ -30,6 +25,7 @@ function ff() {
 }
 function df(i) {
   if (ht !== "play" || i === O.index || !En.has(i)) return;
+  skIskraCancel();
   En.set(O.index, {
     rounds: O.rounds,
     reserve: O.reserve
@@ -149,6 +145,7 @@ function AM() {
     O.reserve ? Ml() : Ii <= 0 && (Pi("\u041D\u0423\u0416\u041D\u042B \u041F\u0410\u0422\u0420\u041E\u041D\u042B"), Ii = .34, ri(150, .045, .045, "triangle", 80));
     return;
   }
+  if(O.index===0)skIskraStartFire(O.rounds===1);
   O.rounds--, Ii = i.rate, Fr = 1, ea = .055, ha.material.color.setHex(i.color), !wn && sn?.state === "running" && la.weapon(i, O.boosts > 0 ? O.boost : null), At.getWorldDirection(Kt), Xr.set(1, 0, 0).applyQuaternion(At.quaternion), yl.set(0, 1, 0).applyQuaternion(At.quaternion), nn.copy(At.position), i.type === "flame" ? mM(i) : i.type === "grenade" ? _m("grenade", nn.x + Kt.x * .21, nn.y - .14, nn.z + Kt.z * .21, Kt.x * i.projectileSpeed, Kt.y * i.projectileSpeed + i.projectileLift, Kt.z * i.projectileSpeed, i.dmg, i) : LM(i), !O.rounds && (O.reserve ? Ml() : skAutoWeapon());
 }
 var RM = [["head", 0, .91, .26, 2.6], ["armLeft", -.25, .65, .16, .93], ["armRight", .25, .65, .16, .93], ["legLeft", -.107, .24, .14, .95], ["legRight", .107, .24, .14, .95], [null, 0, .56, .34, 1]],
@@ -218,6 +215,7 @@ function skTracerSegment(from, to, paint, width, streak, fixed = false) {
 }
 function IM(x, y, z, paint, pellet) {
   Zu.copy(nn).addScaledVector(Xr, pellet ? .075 : .155).addScaledVector(yl, -.18).addScaledVector(Kt, .39);
+  if(O.index===0)skIskraMuzzleWorld(Zu);
   ta.set(x, y, z);
   if (qp(Zu.x, Zu.y, Zu.z)) Zu.copy(nn);
   const ray = new L().subVectors(ta, Zu),

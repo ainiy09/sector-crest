@@ -27,3 +27,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+
+Update 6.11 — Iskra pistol:
+Source FBX, base color/metallic/roughness/normal PNG maps and two MP3 effects were
+provided by the user in «Архив ZIP - WinRAR (2).zip». Converted and adapted for the game.
+Rigid moving pieces, magazine insert/replacement, internal barrel, stylized gloves
+and six animation clips were prepared for this update. Magazine click samples derive
+from the supplied mechanism recording. Original third-party rights remain with their owners.

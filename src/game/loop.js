@@ -1,17 +1,10 @@
 // Игровой кадр, HUD и мини-карта.
 function DM(i) {
-  if (O.index === 0 && un && skIskraReloadStage === 1 && un <= skIskraReload * .57) {
-    skIskraReloadStage = 2;
-    skIskraSound("clipin", .63, Math.max(.07, un - .12));
-  }
-  if (O.index === 0 && un && skIskraReloadStage === 2 && un <= skIskraReload * .20) {
-    skIskraReloadStage = 3;
-    skIskraSound("slideback", .42, Math.max(.06, un));
-  }
   if (st += i, Ii = Math.max(0, Ii - i), un && (un = Math.max(0, un - i), !un)) {
     let l = Math.min(Math.max(0, skCap() - O.rounds), O.reserve);
-    O.rounds += l, O.reserve -= l, O.index === 0 ? (skIskraReloadStage = 0, skIskraSound("sliderelease", .65) || ri(520, .07, .07, "triangle", 310)) : ri(520, .07, .07, "triangle", 310);
+    O.rounds += l, O.reserve -= l, O.index === 0 ? (skIskraReloadStage = 0) : ri(520, .07, .07, "triangle", 310);
   }
+  skIskraUpdate(i);
   if (st >= xl && (sf(), xl += 30, Pi("\u0421\u041D\u0410\u0411\u0416\u0415\u041D\u0418\u0415 \u041E\u0411\u041D\u041E\u0412\u0418\u041B\u041E\u0421\u042C"), ri(430, .28, .09, "sine", 860))) ;
   skWaveUpdate();
   if (ht !== "play") return;

@@ -128,8 +128,8 @@ function Fp(i) {
     E.type = p, E.Q.value = p === "bandpass" ? 1.2 : .68, E.frequency.setValueAtTime(d, v), E.frequency.exponentialRampToValueAtTime(g, v + x), w.gain.setValueAtTime(m, v), w.gain.exponentialRampToValueAtTime(1e-4, v + x), _.buffer = t, _.connect(E).connect(w).connect(f.gain), _.start(v), _.stop(v + x);
   }
   function c(f, d) {
-    if (f === Vt[0]) {
-      let src = skPlayClip(i, "iskra:shot" + (Math.random() < .5 ? 1 : 2), i.currentTime + .002, .72, 1, 0, i.destination, .92);
+    if (f.id === "iskra") {
+      let src = skPlayClip(i, "iskra:shot", i.currentTime + .002, .72, 1, 0, i.destination, .92);
       if (src && !d) return;
     }
     let g = r(.74, 0, .38);
